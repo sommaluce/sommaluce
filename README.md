@@ -1,8 +1,8 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:000000,100:0077ff&text=C0gn1t1v3&fontSize=60&fontColor=FFFFFF&animation=fadeIn&fontAlignY=40&desc=3rd%20Year%20Computer%20Science%2C%20Sunway&descSize=22&descColor=FFFFFF&descAlignY=65" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:000000,100:0077ff&text=sommaluce&fontSize=60&fontColor=FFFFFF&animation=fadeIn&fontAlignY=40&desc=3rd%20Year%20Computer%20Science%2C%20Sunway&descSize=22&descColor=FFFFFF&descAlignY=65" width="100%"/>
 
 <p align="center">
-  <a href="https://komarev.com/ghpvc/?username=generosomm">
-    <img src="https://komarev.com/ghpvc/?username=generosomm&label=PROFILE+VIEWS&color=0077ff&style=for-the-badge" alt="generosomm's profile views" />
+  <a href="https://komarev.com/ghpvc/?username=sommaluce">
+    <img src="https://komarev.com/ghpvc/?username=sommaluce&label=PROFILE+VIEWS&color=0077ff&style=for-the-badge" alt="sommaluce's profile views" />
   </a>
 </p>
 
@@ -25,7 +25,7 @@
 
 ## 📊 GitHub Stats & Trophies
 <p align="center">
-  <img src="https://trophy.ryglcloud.net/?username=generosomm&theme=dark&no-frame=true&no-bg=true&margin-w=4&cache_seconds=86400" alt="Merwin Generoso's GitHub Trophies" />
+  <img src="https://trophy.ryglcloud.net/?username=sommaluce&theme=dark&no-frame=true&no-bg=true&margin-w=4&cache_seconds=86400" alt="Wan Abdullah's GitHub Trophies" />
 </p>
 
 
@@ -89,31 +89,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/generosomm">
-    <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=generosomm&langs_count=8&layout=compact&theme=dark&border_radius=10" alt="Top Languages" />
+  <a href="https://github.com/sommaluce">
+    <img height="180em" src="https://github-readme-stats-eight-theta.vercel.app/api/top-langs/?username=sommaluce&langs_count=8&layout=compact&theme=dark&border_radius=10" alt="Top Languages" />
   </a>
 </p>
 
 ## 🔗 Connect with Me
-<p align="center">
-  <a href="https://www.linkedin.com/in/generosomm/">
-    <img src="https://raw.githubusercontent.com/gauravghongde/social-icons/master/SVG/Color/LinkedIN.svg" alt="LinkedIn" width="40" />
-  </a>&nbsp;&nbsp;
-  <a href="https://www.youtube.com/@eroedtx">
-    <img src="https://raw.githubusercontent.com/gauravghongde/social-icons/master/SVG/Color/Youtube.svg" alt="YouTube" width="40" />
-  </a>&nbsp;&nbsp;
-  <a href="mailto:generosomerwin10@gmail.com">
-    <img src="https://raw.githubusercontent.com/gauravghongde/social-icons/master/SVG/Color/Gmail.svg" alt="Gmail" width="40" />
-  </a>&nbsp;&nbsp;
-  <a href="https://my-website-2023-120922.s3.ap-southeast-1.amazonaws.com/index.html#contact">
-    <img src="https://raw.githubusercontent.com/gauravghongde/social-icons/master/SVG/Color/WWW.svg" alt="Website" width="40" />
-  </a>
-</p>
+[LinkedIn](https://www.linkedin.com/in/wanabdullah/)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/tobiasmeyhoefer/tobiasmeyhoefer/output/github-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/tobiasmeyhoefer/tobiasmeyhoefer/output/github-snake.svg" />
-  <img alt="github-snake" src="https://raw.githubusercontent.com/tobiasmeyhoefer/tobiasmeyhoefer/output/github-snake.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sommaluce/sommaluce/output/github-contribution-grid-snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/sommaluce/sommaluce/output/github-contribution-grid-snake.svg" />
+  <img alt="github-snake" src="https://raw.githubusercontent.com/sommaluce/sommaluce/output/github-contribution-grid-snake.svg" />
 </picture>
 
 <div align="center">
