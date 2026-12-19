@@ -1,16 +1,43 @@
 <p align="center">
-  <img src="./nanobots.svg" alt="Nanobot swarm forming SOMMALUCE" width="100%" />
+  <img src="./nanobots-mech.svg" alt="SOMMALUCE — monochrome mechanical swarm" width="100%" />
 </p>
+<p align="center"><samp>WAN ABDULLAH &nbsp; // &nbsp; BACKEND DEVELOPMENT &nbsp; + &nbsp; SOFTWARE TESTING</samp></p>
 
-## Wan Abdullah
+### <samp>01 // CORE DIRECTIVES</samp>
 
-Computer Science at Sunway University · Malaysia · [LinkedIn](https://www.linkedin.com/in/wanabdullah/)
+**Computer Science · Sunway University · Malaysia**
 
-I’m interested in backend development and software testing. For my final-year project, I’m exploring how people interpret image classification results and Grad-CAM heatmaps in a diabetic foot self-care app.
+- **Building** a diabetic foot self-care app for my final-year project. I’m studying how first-time users interpret model predictions and Grad-CAM heatmaps.
+- **Exploring** backend development, test automation and applied machine learning.
+- **Open to** software development and QA internships.
+- **Away from the keyboard,** I lift weights and read philosophy.
 
-### Selected projects
+### <samp>02 // ACTIVE MODULES</samp>
 
-- **[Dijkstra’s shortest paths](https://github.com/sommaluce/Dijkstra-algorithm)** · Python  
-  Trace the shortest route through a weighted graph using a custom binary heap. The [12 automated tests](https://github.com/sommaluce/Dijkstra-algorithm/blob/main/test_dijkstra.py) cover cases such as parallel edges and unreachable vertices.
-- **[HyperCraft](https://github.com/sommaluce/HyperCraft)** · JavaScript, HTML, CSS  
-  A storefront with product previews, a shopping cart that persists across pages and a checkout flow.
+**Languages**<br />
+<img alt="Python" src="https://img.shields.io/badge/Python-000000?style=flat-square" /> <img alt="Java" src="https://img.shields.io/badge/Java-000000?style=flat-square" /> <img alt="Scala" src="https://img.shields.io/badge/Scala-000000?style=flat-square" /> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-000000?style=flat-square" /> <img alt="Dart" src="https://img.shields.io/badge/Dart-000000?style=flat-square" /> <img alt="SQL" src="https://img.shields.io/badge/SQL-000000?style=flat-square" />
+
+**Frameworks and tools**<br />
+<img alt="Flutter" src="https://img.shields.io/badge/Flutter-000000?style=flat-square" /> <img alt="ScalaFX" src="https://img.shields.io/badge/ScalaFX-000000?style=flat-square" /> <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-000000?style=flat-square" /> <img alt="Git" src="https://img.shields.io/badge/Git-000000?style=flat-square" /> <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-000000?style=flat-square" />
+
+**Infrastructure and AI**<br />
+<img alt="AWS" src="https://img.shields.io/badge/AWS-000000?style=flat-square" /> <img alt="Linux" src="https://img.shields.io/badge/Linux-000000?style=flat-square" /> <img alt="HTCondor" src="https://img.shields.io/badge/HTCondor-000000?style=flat-square" /> <img alt="Grad-CAM" src="https://img.shields.io/badge/Grad--CAM-000000?style=flat-square" />
+
+### <samp>03 // DEPLOYED UNITS</samp>
+
+| Repository | Function | Stack |
+| :-- | :-- | :-- |
+| **[Dijkstra](https://github.com/sommaluce/Dijkstra-algorithm)** | Traces shortest paths through a weighted graph with a custom heap and [12 tests](https://github.com/sommaluce/Dijkstra-algorithm/blob/main/test_dijkstra.py). | Python |
+| **[Studify](https://github.com/yin-kay/Studify)** | Helps students organise campus tasks and plan study sessions. Team project. | Flutter, Dart |
+| **[HyperCraft](https://github.com/sommaluce/HyperCraft)** | Keeps a shopping basket in sync across product, cart and checkout pages. | HTML, CSS, JavaScript |
+
+### <samp>04 // LIVE TELEMETRY</samp>
+
+[![Public GitHub activity, updated daily. White squares mark active days. ](https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/telemetry.svg)](https://github.com/sommaluce/sommaluce/actions/workflows/snake.yml)
+
+### <samp>05 // UPLINK</samp>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/wanabdullah/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-000000?style=for-the-badge" /></a>
+  <a href="https://github.com/sommaluce?tab=repositories"><img alt="Repositories" src="https://img.shields.io/badge/Repositories-000000?style=for-the-badge" /></a>
+</p>
