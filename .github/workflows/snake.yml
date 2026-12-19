@@ -1,4 +1,4 @@
-name: Contribution atlas
+name: Profile telemetry
 
 on:
   schedule:
@@ -22,7 +22,7 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-      - name: Engrave active days on the calendar
+      - name: Render public activity metrics
         run: python3 calendar_plate.py
       - uses: crazy-max/ghaction-github-pages@v5
         with:
