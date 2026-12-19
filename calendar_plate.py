@@ -197,9 +197,9 @@ ElementTree.fromstring(dashboard)
 print(metrics, rows)
 
 
-# Selected projects. Only the first two are public GitHub pins.
+# Selected projects for the profile README.
 projects = [
-    ('dijkstra', 'Dijkstra-algorithm', 'Public', 'Trace the shortest path through a graph', 'and inspect each update to the min-heap.', ['python', 'graphs', 'binary heap']),
+    ('gaole', 'Ga-Olé Refacta', 'Private', 'Collect discs, build a team of three and', 'battle elemental creatures on expeditions.', ['java 21', 'javafx', 'maven']),
     ('hypercraft', 'HyperCraft', 'Public', 'Browse eight products and keep your cart', 'between visits, even after a reload.', ['javascript', 'html', 'css', 'localstorage']),
     ('nutritrack', 'NutriTrack', 'Private', 'Log meal portions, check nutrition totals', 'and review a week of eating habits.', ['scala', 'scalafx', 'sqlite']),
     ('dfu', 'DFU Self-Care', 'Private', 'Select a region in a foot photo and see', 'which areas influenced the model output.', ['python', 'streamlit', 'grad-cam']),
