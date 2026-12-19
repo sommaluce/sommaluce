@@ -20,17 +20,26 @@
 
 ### <samp>03 // DEPLOYED UNITS</samp>
 
-| Project | What it does | Stack |
-| :-- | :-- | :-- |
-| **Ga-Olé Refacta** | Battle elemental creatures, collect digital discs and take a team of three on expeditions. | Java 21, JavaFX, Maven |
-| **NutriTrack** | Log meal portions in a desktop journal and review daily nutrition totals and seven days of activity. | Scala, ScalaFX, SQLite |
-| **[DFU Self-Care](https://diabetic-foot-ulcer-detection-bh4avhslfpyfkqpd8nheu9.streamlit.app)** | Classify a selected area of a foot photo, inspect a Grad-CAM heatmap and review self-care guidance. | Python, Streamlit, EfficientNet-B0 |
+<samp>$ gh repo list --pinned</samp>
 
-<sub>Source code is private for all three projects. The DFU link opens the capstone demo.</sub>
+<p align="center">
+  <a href="https://github.com/sommaluce/Dijkstra-algorithm"><img src="https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/dijkstra.svg" width="49%" alt="Dijkstra-algorithm · Public · Trace shortest paths with a Python binary heap." /></a>
+  <a href="https://github.com/sommaluce/HyperCraft"><img src="https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/hypercraft.svg" width="49%" alt="HyperCraft · Public · JavaScript storefront with a persistent cart." /></a><br />
+  <img src="https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/nutritrack.svg" width="49%" alt="NutriTrack · Private · ScalaFX food journal with weekly summaries." />
+  <a href="https://diabetic-foot-ulcer-detection-bh4avhslfpyfkqpd8nheu9.streamlit.app"><img src="https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/dfu.svg" width="49%" alt="DFU Self-Care · Private source · Open the Streamlit demo for image classification and Grad-CAM." /></a>
+</p>
+
+<sub>Top row · Public pins &nbsp; / &nbsp; Bottom row · Private projects &nbsp; / &nbsp; <a href="https://diabetic-foot-ulcer-detection-bh4avhslfpyfkqpd8nheu9.streamlit.app">Launch DFU demo ↗</a></sub>
+
+**Ga-Olé Refacta** · Collect discs and lead a team of three on expeditions. <sub>Private · java 21 · javafx · maven</sub>
 
 ### <samp>04 // LIVE TELEMETRY</samp>
 
 [![Public GitHub stats — commits, pull requests, issues, stars and repositories. Language breakdown by code bytes.](https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/dashboard.svg)](https://github.com/sommaluce/sommaluce/actions/workflows/snake.yml)
+
+[![Year-to-date GitHub contributions, current streak and longest streak](https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/streak.svg)](https://github.com/sommaluce/sommaluce/actions/workflows/snake.yml)
+
+<sub>Public contributions only · Outlined squares highlight active days in the busiest five-week stretch near midyear.</sub>
 
 ### <samp>05 // UPLINK</samp>
 
