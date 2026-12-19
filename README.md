@@ -20,18 +20,16 @@
 
 ### <samp>03 // DEPLOYED UNITS</samp>
 
-<samp>$ gh repo list --pinned</samp>
+<samp>$ ls ./projects</samp>
 
 <p align="center">
-  <a href="https://github.com/sommaluce/Dijkstra-algorithm"><img src="https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/dijkstra-auto.svg" width="49%" alt="Dijkstra-algorithm · Public · Trace shortest paths with a Python binary heap." /></a>
+  <img src="https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/gaole-auto.svg" width="49%" alt="Ga-Olé Refacta · Private · Collect discs and lead a team of three on expeditions in JavaFX." />
   <a href="https://github.com/sommaluce/HyperCraft"><img src="https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/hypercraft-auto.svg" width="49%" alt="HyperCraft · Public · JavaScript storefront with a persistent cart." /></a><br />
   <img src="https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/nutritrack-auto.svg" width="49%" alt="NutriTrack · Private · ScalaFX food journal with weekly summaries." />
   <a href="https://diabetic-foot-ulcer-detection-bh4avhslfpyfkqpd8nheu9.streamlit.app"><img src="https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/dfu-auto.svg" width="49%" alt="DFU Self-Care · Private source · Open the Streamlit demo for image classification and Grad-CAM." /></a>
 </p>
 
-<sub>Top row · Public pins &nbsp; / &nbsp; Bottom row · Private projects &nbsp; / &nbsp; <a href="https://diabetic-foot-ulcer-detection-bh4avhslfpyfkqpd8nheu9.streamlit.app">Launch DFU demo ↗</a></sub>
-
-**Ga-Olé Refacta** · Collect discs and lead a team of three on expeditions. <sub>Private · java 21 · javafx · maven</sub>
+<sub><a href="https://diabetic-foot-ulcer-detection-bh4avhslfpyfkqpd8nheu9.streamlit.app">Launch DFU demo ↗</a></sub>
 
 ### <samp>04 // LIVE TELEMETRY</samp>
 
