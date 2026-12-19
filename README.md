@@ -14,14 +14,9 @@
 
 ### <samp>02 // ACTIVE MODULES</samp>
 
-**Languages**<br />
-<img alt="Python" src="https://img.shields.io/badge/Python-000000?style=flat-square" /> <img alt="Java" src="https://img.shields.io/badge/Java-000000?style=flat-square" /> <img alt="Scala" src="https://img.shields.io/badge/Scala-000000?style=flat-square" /> <img alt="JavaScript" src="https://img.shields.io/badge/JavaScript-000000?style=flat-square" /> <img alt="Dart" src="https://img.shields.io/badge/Dart-000000?style=flat-square" /> <img alt="SQL" src="https://img.shields.io/badge/SQL-000000?style=flat-square" />
-
-**Frameworks and tools**<br />
-<img alt="Flutter" src="https://img.shields.io/badge/Flutter-000000?style=flat-square" /> <img alt="ScalaFX" src="https://img.shields.io/badge/ScalaFX-000000?style=flat-square" /> <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-000000?style=flat-square" /> <img alt="Git" src="https://img.shields.io/badge/Git-000000?style=flat-square" /> <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-000000?style=flat-square" />
-
-**Infrastructure and AI**<br />
-<img alt="AWS" src="https://img.shields.io/badge/AWS-000000?style=flat-square" /> <img alt="Linux" src="https://img.shields.io/badge/Linux-000000?style=flat-square" /> <img alt="HTCondor" src="https://img.shields.io/badge/HTCondor-000000?style=flat-square" /> <img alt="Grad-CAM" src="https://img.shields.io/badge/Grad--CAM-000000?style=flat-square" />
+<p align="center">
+  <img src="./stack.svg?v=2" width="100%" alt="$ ls -la ./stack | wc -l — Python, Java, Scala, JavaScript, Dart, SQL, Flutter, ScalaFX, Streamlit, Git, GitHub Actions, AWS, Linux, HTCondor, Grad-CAM" />
+</p>
 
 ### <samp>03 // DEPLOYED UNITS</samp>
 
