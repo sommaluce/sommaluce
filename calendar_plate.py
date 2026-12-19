@@ -161,3 +161,121 @@ dashboard = ''.join(out)
 ElementTree.fromstring(dashboard)
 (folder / 'dashboard.svg').write_text(dashboard, encoding='utf-8')
 print(metrics, rows)
+
+
+# Selected projects. Only the first two are public GitHub pins.
+projects = [
+    ('dijkstra', 'Dijkstra-algorithm', 'Public', 'Trace the shortest path through a graph', 'and inspect each update to the min-heap.', ['python', 'graphs', 'binary heap']),
+    ('hypercraft', 'HyperCraft', 'Public', 'Browse eight products and keep your cart', 'between visits, even after a reload.', ['javascript', 'html', 'css', 'localstorage']),
+    ('nutritrack', 'NutriTrack', 'Private', 'Log meal portions, check nutrition totals', 'and review a week of eating habits.', ['scala', 'scalafx', 'sqlite']),
+    ('dfu', 'DFU Self-Care', 'Private', 'Select a region in a foot photo and see', 'which areas influenced the model output.', ['python', 'streamlit', 'grad-cam']),
+]
+
+
+def save_panel(name):
+    add('</g></svg>')
+    content = ''.join(out)
+    ElementTree.fromstring(content)
+    (folder / (name + '.svg')).write_text(content, encoding='utf-8')
+
+
+for slug, title, status, line1, line2, tags in projects:
+    out.clear()
+    add('<svg xmlns="http://www.w3.org/2000/svg" width="440" height="164" viewBox="0 0 440 164">')
+    add(f'<title>{title} — {status}</title><rect x="1" y="1" width="438" height="162" rx="7" fill="#0b0d10" stroke="#343941"/>')
+    add('<g font-family="monospace" font-weight="bold"><path d="M20 19h14v17H20zM24 19v17M27 23h4" fill="none" stroke="#fc4b54" stroke-width="1.7"/>')
+    label(46, 35, title, 19)
+    add('<rect x="344" y="15" width="77" height="25" rx="12" fill="none" stroke="#48505a"/>')
+    label(382, 32, status, 13, 'middle', '#c6cbd1')
+    add('<g font-weight="normal" font-family="Arial,sans-serif">')
+    label(20, 74, line1, 17, color='#c7ccd3')
+    label(20, 96, line2, 17, color='#c7ccd3')
+    add('</g>')
+    x = 20
+    for tag in tags:
+        w = len(tag)*8.5 + 18
+        add(f'<rect x="{x}" y="119" width="{w}" height="25" rx="4" fill="#1d2127"/>')
+        label(x+w/2, 136, tag, 13, 'middle', '#e2e6ea')
+        x += w + 7
+    save_panel(slug)
+
+
+# Read only the public calendar, using GitHub's own activity levels.
+from datetime import date, timedelta
+from html.parser import HTMLParser
+
+
+class Calendar(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.cells, self.counts, self.key = {}, {}, None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'td' and 'data-date' in a:
+            self.cells[a['id']] = (date.fromisoformat(a['data-date']), int(a['data-level']))
+        if tag == 'tool-tip':
+            self.key = a.get('for')
+
+    def handle_data(self, data):
+        if self.key and 'contribution' in data:
+            number = data.strip().split()[0].replace(',', '')
+            self.counts[self.key] = 0 if number == 'No' else int(number)
+
+    def handle_endtag(self, tag):
+        if tag == 'tool-tip':
+            self.key = None
+
+
+today = date.fromisoformat(updated)
+jan = today.replace(month=1, day=1)
+origin = jan - timedelta(days=(jan.weekday()+1)%7)
+feed = Calendar()
+url = f'https://github.com/users/{USER}/contributions?from={jan}&to={today}'
+with urlopen(Request(url, headers={'User-Agent': 'sommaluce-profile', 'Accept-Language': 'en'}), timeout=25) as res:
+    feed.feed(res.read().decode())
+calendar = sorted((d, feed.counts[k], level) for k, (d, level) in feed.cells.items() if jan <= d <= today)
+if len(calendar) != (today-jan).days + 1:
+    raise ValueError('Incomplete calendar')
+run = best = contributions = 0
+for d, n, level in calendar:
+    contributions += n
+    if d != today or n:
+        run = run+1 if n else 0
+    best = max(best, run)
+
+out.clear()
+add('<svg xmlns="http://www.w3.org/2000/svg" width="896" height="260" viewBox="0 0 896 260">')
+add(f'<title>{today.year} · {contributions} contributions · {run} days current · {best} days longest</title>')
+add('<rect width="896" height="260" fill="#000"/><g font-family="monospace" font-weight="bold">')
+header(36, '$ github streak', f'{today.year}  /  YEAR TO DATE')
+for month in range(1,13):
+    first = jan.replace(month=month)
+    label(65 + (first-origin).days//7*11, 91, first.strftime('%b'), 13, color='#c6cbd1')
+for row, day in [(1,'Mon'),(3,'Wed'),(5,'Fri')]:
+    label(26, 115+row*12, day, 13, color='#c6cbd1')
+reds = ['#21252b','#651e2b','#a22232','#e93140','#ff6268']
+levels = {d: level for d, n, level in calendar}
+# Outline the busiest cluster near the middle without adding activity.
+centers = range(18, 35)
+center = max(centers, key=lambda c: sum(v for d,v in levels.items() if abs((d-origin).days//7-c)<=2))
+for offset in range((jan.replace(month=12,day=31)-jan).days + 1):
+    d = jan + timedelta(days=offset)
+    col, row = divmod((d-origin).days, 7)
+    level = levels.get(d, 0)
+    color = reds[level] if d <= today else '#101215'
+    edge = ' stroke="#ffb3b6" stroke-width="1.3"' if level and abs(col-center)<=2 else ''
+    add(f'<rect x="{65+col*11}" y="{106+row*12}" width="9" height="9" fill="{color}"{edge}/>')
+label(65, 220, 'LESS', 12, color='#aeb5bd')
+for i, color in enumerate(reds):
+    add(f'<rect x="{105+13*i}" y="210" width="10" height="10" fill="{color}"/>')
+label(177, 220, 'MORE', 12, color='#aeb5bd')
+label(646, 220, f'UPDATED  {updated}', 12, 'end', '#aeb5bd')
+add('<path d="M669 70V242M690 125H870M690 184H870" stroke="#353a42"/>')
+for i,(number,caption) in enumerate([(contributions,'TOTAL'),(run,'CURRENT'),(best,'LONGEST')]):
+    y = 105 + i*59
+    label(690, y, f'{number:,}', 27, color='#ff565f')
+    label(870, y-2, caption, 15, 'end')
+    if i:
+        label(690, y+15, 'DAY' if number==1 else 'DAYS', 11, color='#b2b8c0')
+save_panel('streak')
