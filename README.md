@@ -1,29 +1,29 @@
 <p align="center">
-  <img src="./frontispiece.svg" width="100%" alt="Wan Abdullah — Per dubia ad lucem" />
+  <img width="100%" src="./ars-machina.svg" alt="Sommaluce · Ars Machina — Per dubia ad lucem" />
 </p>
 
 <p align="center">
-  <strong>Computer Science · Sunway University · Malaysia</strong><br />
+  <strong>Wan Abdullah</strong> &nbsp; · &nbsp; Computer Science at Sunway University &nbsp; · &nbsp; Malaysia<br />
   <a href="https://www.linkedin.com/in/wanabdullah/">LinkedIn</a> &nbsp; ✦ &nbsp; <a href="https://github.com/sommaluce?tab=repositories">Repositories</a>
 </p>
 
-I’m Wan, a computer science student interested in backend development and software testing. I like problems where I can trace a result back to a decision in the code. How does a route change when a road becomes one-way? What happens to a shopping cart when the page reloads?
+I’m Wan. I build software and write tests to find out where my assumptions break. I’m especially interested in backend development and quality assurance.
+
+My final-year project explores a question about image classification. When a diabetic foot self-care app shows a prediction and a Grad-CAM heatmap, what can a first-time user actually understand from them?
 
 ### Selected work
 
-**[Dijkstra’s shortest paths](https://github.com/sommaluce/Dijkstra-algorithm)** &nbsp; · &nbsp; *Python*  
-A group project exploring weighted graphs with a hand-built binary heap. The tests cover one-way edges, unreachable destinations and paths with zero cost.
+| [![Dijkstra’s shortest route](./routes.svg)](https://github.com/sommaluce/Dijkstra-algorithm) | [![HyperCraft storefront](./arcade.svg)](https://github.com/sommaluce/HyperCraft) |
+| :--- | :--- |
+| **[Dijkstra’s shortest paths](https://github.com/sommaluce/Dijkstra-algorithm)** · Python | **[HyperCraft](https://github.com/sommaluce/HyperCraft)** · JavaScript, HTML, CSS |
+| The cheapest route from A to F takes five edges. Trace it through a hand-built min-heap in this group project, or explore the [12 automated tests](https://github.com/sommaluce/Dijkstra-algorithm/blob/main/test_dijkstra.py). | A multipage storefront with product previews, a basket and checkout. The cart carries the shopper’s selections from one page to the next. |
 
-**[HyperCraft](https://github.com/sommaluce/HyperCraft)** &nbsp; · &nbsp; *JavaScript, HTML, CSS*  
-A storefront that takes a visitor from a product preview through the cart and checkout. The interesting part for me is keeping the same basket across separate pages.
+### Languages and tools
 
-### On my desk
+![Python, Java, Scala, JavaScript, SQL, Git, AWS and Linux](./orrery.svg)
 
-For my final-year project, I’m exploring how to present image classification results in a diabetic foot self-care app. I’m particularly interested in what a first-time user understands when they see a prediction alongside a Grad-CAM heatmap.
+### Contribution atlas
 
-<details>
-<summary>Contribution graph</summary>
+[![A gold star marks each active day on my public contribution calendar.](https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/stars.svg)](https://github.com/sommaluce/sommaluce/actions/workflows/snake.yml)
 
-![Animated contribution graph](https://raw.githubusercontent.com/sommaluce/sommaluce/output/github-contribution-grid-snake.svg)
-
-</details>
+<p align="center"><em>Per dubia ad lucem</em> &nbsp; ✦ &nbsp; Through doubt, towards light.</p>
