@@ -104,7 +104,7 @@ palette = ['#69e2af', '#ed87d5', '#a6d85b', '#84c8ff', '#e6bb85', '#aab5ff', '#e
 height = 660
 out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="896" height="{height}" viewBox="0 0 896 {height}">',
        '<title>' + escape(' / '.join(f'{k} {v}' for k, v in metrics)) + '</title>',
-       '<rect width="896" height="100%" fill="#000"/>',
+
        '<g font-family="monospace" font-weight="bold" fill="#fff">']
 add = out.append
 
@@ -182,7 +182,7 @@ def save_panel(name):
 for slug, title, status, line1, line2, tags in projects:
     out.clear()
     add('<svg xmlns="http://www.w3.org/2000/svg" width="440" height="164" viewBox="0 0 440 164">')
-    add(f'<title>{title} — {status}</title><rect x="1" y="1" width="438" height="162" rx="7" fill="#0b0d10" stroke="#343941"/>')
+    add(f'<title>{title} — {status}</title><rect x="1" y="1" width="438" height="162" rx="7" fill="none" stroke="#343941"/>')
     add('<g font-family="monospace" font-weight="bold"><path d="M20 19h14v17H20zM24 19v17M27 23h4" fill="none" stroke="#fc4b54" stroke-width="1.7"/>')
     label(46, 35, title, 19)
     add('<rect x="344" y="15" width="77" height="25" rx="12" fill="none" stroke="#48505a"/>')
@@ -247,7 +247,7 @@ for d, n, level in calendar:
 out.clear()
 add('<svg xmlns="http://www.w3.org/2000/svg" width="896" height="260" viewBox="0 0 896 260">')
 add(f'<title>{today.year} · {contributions} contributions · {run} days current · {best} days longest</title>')
-add('<rect width="896" height="260" fill="#000"/><g font-family="monospace" font-weight="bold">')
+add('<g font-family="monospace" font-weight="bold">')
 header(36, '$ github streak', f'{today.year}  /  YEAR TO DATE')
 for month in range(1,13):
     first = jan.replace(month=month)
@@ -279,3 +279,44 @@ for i,(number,caption) in enumerate([(contributions,'TOTAL'),(run,'CURRENT'),(be
     if i:
         label(690, y+15, 'DAY' if number==1 else 'DAYS', 11, color='#b2b8c0')
 save_panel('streak')
+
+
+# Transparent profile assets for GitHub's light and dark picture sources.
+import re
+
+LIGHT = {
+    '#fff': '#1f2328', '#ffffff': '#1f2328', '#000': '#ffffff',
+    '#555d66': '#afb8c1', '#353a40': '#c5ced7', '#bec6cd': '#465464',
+    '#bac1ca': '#465464', '#464c54': '#c6cdd5', '#c1c8d0': '#465464',
+    '#20252b': '#e2e7ed', '#24282e': '#d7dde4', '#abb3bc': '#536171',
+    '#343941': '#cbd3dc', '#fc4b54': '#cf222e', '#48505a': '#b8c2cd',
+    '#c6cbd1': '#465464', '#c7ccd3': '#374151', '#1d2127': '#eaeef2',
+    '#e2e6ea': '#303b49', '#21252b': '#e6ebf0', '#651e2b': '#ffb3b6',
+    '#a22232': '#ff747d', '#e93140': '#dc2639', '#ff6268': '#a40e26',
+    '#101215': '#f3f5f7', '#ffb3b6': '#74001a', '#aeb5bd': '#475569',
+    '#353a42': '#cbd3dc', '#ff565f': '#c11b2f', '#b2b8c0': '#536171',
+    '#f1e05a': '#d6ae00', '#ad86fa': '#8957d3', '#4b99df': '#2477bb',
+}
+
+
+def variants(name, art):
+    light = re.sub(r'#[a-fA-F0-9]{3,6}\b', lambda m: LIGHT.get(m[0].lower(), m[0]), art)
+    for theme, content in [('dark', art), ('light', light)]:
+        ElementTree.fromstring(content)
+        (folder / f'{name}-{theme}.svg').write_text(content, encoding='utf-8')
+
+
+for name in ['dashboard', 'streak'] + [p[0] for p in projects]:
+    variants(name, (folder / f'{name}.svg').read_text(encoding='utf-8'))
+
+for name in ['stack', 'nanobots-mech']:
+    art = Path(name + '.svg').read_text(encoding='utf-8')
+    art = re.sub(r'<rect width="800" height="(?:250|436)" fill="#000"\s*/>', '', art)
+    if name == 'stack':
+        # Only the moving highlight is opaque. Keep the icon masks unchanged.
+        art = art.replace('fill="#0b0d10"', 'fill="#fff" fill-opacity="0"')
+        art = art.replace('attributeName="fill"', 'attributeName="fill-opacity"')
+        art = art.replace('#0b0d10;#0b0d10;#fff;#fff;#0b0d10;#0b0d10', '0;0;1;1;0;0')
+        assert art.count('values="0;0;1;1;0;0"') == 15
+    assert '<rect width="800" height=' not in art
+    variants(name, art)
