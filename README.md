@@ -35,7 +35,7 @@
 
 ### <samp>04 // LIVE TELEMETRY</samp>
 
-<a href="https://github.com/sommaluce/sommaluce/actions/workflows/snake.yml"><img src="https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/wave.svg" width="100%" alt="Public GitHub stats — commits, pull requests, issues, stars and repositories. Language breakdown by code bytes." /></a>
+<a href="https://github.com/sommaluce/sommaluce/actions/workflows/snake.yml"><img src="https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/flip.svg" width="100%" alt="Public GitHub stats — commits, pull requests, issues, stars and repositories. Language breakdown by code bytes." /></a>
 
 <a href="https://github.com/sommaluce/sommaluce/actions/workflows/snake.yml"><img src="https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/streak-auto.svg" width="100%" alt="Year-to-date GitHub contributions, current streak and longest streak" /></a>
 
