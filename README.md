@@ -25,11 +25,13 @@
 
 ### <samp>03 // DEPLOYED UNITS</samp>
 
-| Repository | Function | Stack |
+| Project | What it does | Stack |
 | :-- | :-- | :-- |
-| **[Dijkstra](https://github.com/sommaluce/Dijkstra-algorithm)** | Traces shortest paths through a weighted graph with a custom heap and [12 tests](https://github.com/sommaluce/Dijkstra-algorithm/blob/main/test_dijkstra.py). | Python |
-| **[Studify](https://github.com/yin-kay/Studify)** | Helps students organise campus tasks and plan study sessions. Team project. | Flutter, Dart |
-| **[HyperCraft](https://github.com/sommaluce/HyperCraft)** | Keeps a shopping basket in sync across product, cart and checkout pages. | HTML, CSS, JavaScript |
+| **Ga-Olé Refacta** | Battle elemental creatures, collect digital discs and take a team of three on expeditions. | Java 21, JavaFX, Maven |
+| **NutriTrack** | Log meal portions in a desktop journal and review daily nutrition totals and seven days of activity. | Scala, ScalaFX, SQLite |
+| **[DFU Self-Care](https://diabetic-foot-ulcer-detection-bh4avhslfpyfkqpd8nheu9.streamlit.app)** | Classify a selected area of a foot photo, inspect a Grad-CAM heatmap and review self-care guidance. | Python, Streamlit, EfficientNet-B0 |
+
+<sub>Source code is private for all three projects. The DFU link opens the capstone demo.</sub>
 
 ### <samp>04 // LIVE TELEMETRY</samp>
 
