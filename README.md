@@ -30,7 +30,7 @@
 
 ### <samp>04 // LIVE TELEMETRY</samp>
 
-[![Public GitHub activity, updated daily. White squares mark active days. ](https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/telemetry.svg)](https://github.com/sommaluce/sommaluce/actions/workflows/snake.yml)
+[![Public GitHub stats — commits, pull requests, issues, stars and repositories. Language breakdown by code bytes.](https://raw.githubusercontent.com/sommaluce/sommaluce/refs/heads/output/dashboard.svg)](https://github.com/sommaluce/sommaluce/actions/workflows/snake.yml)
 
 ### <samp>05 // UPLINK</samp>
 
