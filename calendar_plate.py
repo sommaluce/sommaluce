@@ -122,7 +122,8 @@ def header(y, title, detail):
 # A common logarithmic scale makes small nonzero totals visible.
 limit = 10 ** max(1, ceil(log10(max(v for _, v in metrics))))
 header(36, '$ github stats', f'PUBLIC  /  LOG SCALE  0–{limit:,}')
-# Group equal-phase pixels so the wave needs only one animation per diagonal.
+# Each diagonal shares a timed path. Narrow each square around its own
+# vertical axis and reverse the perspective on the returning face.
 add('''<style>
 @media (prefers-reduced-motion:reduce) {
   .ripple { transform:none !important }
@@ -130,15 +131,24 @@ add('''<style>
 </style>''')
 
 
-def draw_wave(pixels, step, start):
+def draw_wave(pixels, step, start, size):
+    def face(coords, inset, skew):
+        w = size - 2*inset
+        return ''.join(f'M{x+inset:g} {y+skew}l{w:g} {-skew}v{size}l{-w:g} {-skew}Z'
+                       for x, y in coords)
+
     for diagonal, paths in sorted(pixels.items()):
         delay = start + step * diagonal
         add('<g class="ripple">')
-        timing = f'begin="{delay:.3f}s" dur="5s" repeatCount="indefinite" keyTimes="0;.055;.12;.19;.24;1"'
-        add(f'<animateTransform attributeName="transform" type="translate" values="0 0;0 1;0 -3;0 0.7;0 0;0 0" {timing}/>')
-        add(f'<animate attributeName="opacity" values="1;.64;1;.88;1;1" {timing}/>')
+        timing = f'begin="{delay:.3f}s" dur="4.8s" repeatCount="indefinite" keyTimes="0;.03;.065;.08;.115;.15;.19;1"'
+        add(f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -1;0 -2;0 -2;0 -1;0 0.6;0 0;0 0" {timing}/>')
+        add(f'<animate attributeName="opacity" values="1;.94;.66;.68;.94;1;1;1" {timing}/>')
         for color, cells in paths.items():
-            add(f'<path fill="{color}" d="{"".join(cells)}"/>')
+            flat = face(cells, 0, 0)
+            edge = face(cells, (size-1)/2, 0)
+            frames = [flat, face(cells, 1, 1), edge, edge, face(cells, 1, -1), flat, flat, flat]
+            add(f'<path fill="{color}" d="{flat}">')
+            add(f'<animate attributeName="d" values="{";".join(frames)}" {timing}/></path>')
         add('</g>')
 
 
@@ -154,8 +164,8 @@ for i, (name, value) in enumerate(metrics):
         for k in range(8):
             diagonal = i*12 + k + (11-j)
             cells = meters.setdefault(diagonal, {}).setdefault(color, [])
-            cells.append(f'M{x-54+k*14} {y}h10v10h-10Z')
-draw_wave(meters, .044, 0)
+            cells.append((x-54+k*14, y))
+draw_wave(meters, .047, 0, 10)
 
 header(359, '$ github languages', 'CODE BYTES  /  PUBLIC NON-FORK REPOS')
 # Round cumulative boundaries so the 800 cells always fill the matrix.
@@ -168,7 +178,7 @@ for i, (name, amount) in enumerate(rows):
     for j in range(boundary, end):
         row, col = divmod(j, 40)
         cells = matrix.setdefault(row + col, {}).setdefault(color, [])
-        cells.append(f'M{26+col*11} {399+row*11}h9v9h-9Z')
+        cells.append((26+col*11, 399+row*11))
     boundary = end
     y = 417 + i * 31
     add(f'<circle cx="513" cy="{y-6}" r="6" fill="{color}"/>')
@@ -177,7 +187,7 @@ for i, (name, amount) in enumerate(rows):
     label(868, y, f'{pct:.1f}%' if pct >= .05 else '<0.1%', 17, 'end')
     if i + 1 < len(rows):
         add(f'<path d="M505 {y+10}H870" stroke="#24282e"/>')
-draw_wave(matrix, .05, .65)
+draw_wave(matrix, .052, .55, 9)
 label(26, 644, 'STARS + REPOS EXCLUDE FORKS', 13, color='#abb3bc')
 label(870, 644, f'UPDATED  {updated} UTC', 13, 'end', '#abb3bc')
 add('</g></svg>')
@@ -338,6 +348,7 @@ def variants(name, art):
             + '</g><g class="day">' + day + '</g></svg>')
     if name == 'dashboard':
         (folder / 'wave.svg').write_text(auto, encoding='utf-8')
+        (folder / 'flip.svg').write_text(auto, encoding='utf-8')
     for theme, content in [('dark', art), ('light', light), ('auto', auto)]:
         ElementTree.fromstring(content)
         (folder / f'{name}-{theme}.svg').write_text(content, encoding='utf-8')
