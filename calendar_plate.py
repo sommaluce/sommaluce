@@ -124,14 +124,8 @@ limit = 10 ** max(1, ceil(log10(max(v for _, v in metrics))))
 header(36, '$ github stats', f'PUBLIC  /  LOG SCALE  0–{limit:,}')
 # Group equal-phase pixels so the wave needs only one animation per diagonal.
 add('''<style>
-@keyframes ripple {
-  0%, 24%, 100% { transform:translateY(0); opacity:1 }
-  5% { transform:translateY(1px); opacity:.62 }
-  12% { transform:translateY(-3px); opacity:1 }
-  19% { transform:translateY(.7px); opacity:.9 }
-}
-@media (prefers-reduced-motion:no-preference) {
-  .ripple { animation:ripple 5s ease-in-out infinite; animation-delay:var(--phase) }
+@media (prefers-reduced-motion:reduce) {
+  .ripple { transform:none !important }
 }
 </style>''')
 
@@ -139,7 +133,10 @@ add('''<style>
 def draw_wave(pixels, step, start):
     for diagonal, paths in sorted(pixels.items()):
         delay = start + step * diagonal
-        add(f'<g class="ripple" style="--phase:{delay:.3f}s">')
+        add('<g class="ripple">')
+        timing = f'begin="{delay:.3f}s" dur="5s" repeatCount="indefinite" keyTimes="0;.055;.12;.19;.24;1"'
+        add(f'<animateTransform attributeName="transform" type="translate" values="0 0;0 1;0 -3;0 0.7;0 0;0 0" {timing}/>')
+        add(f'<animate attributeName="opacity" values="1;.64;1;.88;1;1" {timing}/>')
         for color, cells in paths.items():
             add(f'<path fill="{color}" d="{"".join(cells)}"/>')
         add('</g>')
@@ -339,6 +336,8 @@ def variants(name, art):
     css = '<style>.day{display:none}@media(prefers-color-scheme:light){.night{display:none}.day{display:inline}}</style>'
     auto = (root_tag + '>' + css + '<g class="night">' + body.rsplit('</svg>', 1)[0]
             + '</g><g class="day">' + day + '</g></svg>')
+    if name == 'dashboard':
+        (folder / 'wave.svg').write_text(auto, encoding='utf-8')
     for theme, content in [('dark', art), ('light', light), ('auto', auto)]:
         ElementTree.fromstring(content)
         (folder / f'{name}-{theme}.svg').write_text(content, encoding='utf-8')
