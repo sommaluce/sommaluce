@@ -122,6 +122,30 @@ def header(y, title, detail):
 # A common logarithmic scale makes small nonzero totals visible.
 limit = 10 ** max(1, ceil(log10(max(v for _, v in metrics))))
 header(36, '$ github stats', f'PUBLIC  /  LOG SCALE  0–{limit:,}')
+# Group equal-phase pixels so the wave needs only one animation per diagonal.
+add('''<style>
+@keyframes ripple {
+  0%, 24%, 100% { transform:translateY(0); opacity:1 }
+  5% { transform:translateY(1px); opacity:.62 }
+  12% { transform:translateY(-3px); opacity:1 }
+  19% { transform:translateY(.7px); opacity:.9 }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ripple { animation:ripple 5s ease-in-out infinite; animation-delay:var(--phase) }
+}
+</style>''')
+
+
+def draw_wave(pixels, step, start):
+    for diagonal, paths in sorted(pixels.items()):
+        delay = start + step * diagonal
+        add(f'<g class="ripple" style="--phase:{delay:.3f}s">')
+        for color, cells in paths.items():
+            add(f'<path fill="{color}" d="{"".join(cells)}"/>')
+        add('</g>')
+
+
+meters = {}
 for i, (name, value) in enumerate(metrics):
     x = 108 + i * 170
     label(x, 89, name, 16, 'middle', '#c1c8d0')
@@ -130,22 +154,24 @@ for i, (name, value) in enumerate(metrics):
     for j in range(12):
         y = 297 - j * 14
         color = '#fff' if j < count else '#20252b'
-        path = ''.join(f'M{x-54+k*14} {y}h10v10h-10Z' for k in range(8))
-        add(f'<path fill="{color}" d="{path}">')
-        if j < count:
-            add(f'<animate attributeName="opacity" values="0.12;0.12;1" keyTimes="0;{(i+j+1)*0.05:.2f};1" dur="1s" fill="freeze"/>')
-        add('</path>')
+        for k in range(8):
+            diagonal = i*12 + k + (11-j)
+            cells = meters.setdefault(diagonal, {}).setdefault(color, [])
+            cells.append(f'M{x-54+k*14} {y}h10v10h-10Z')
+draw_wave(meters, .044, 0)
 
 header(359, '$ github languages', 'CODE BYTES  /  PUBLIC NON-FORK REPOS')
 # Round cumulative boundaries so the 800 cells always fill the matrix.
+matrix = {}
 used = boundary = 0
 for i, (name, amount) in enumerate(rows):
     used += amount
     end = round(800 * used / total)
     color = colors.get(name, palette[i])
-    cells = ''.join(f'M{26+j%40*11} {399+j//40*11}h9v9h-9Z' for j in range(boundary, end))
-    if cells:
-        add(f'<path d="{cells}" fill="{color}"/>')
+    for j in range(boundary, end):
+        row, col = divmod(j, 40)
+        cells = matrix.setdefault(row + col, {}).setdefault(color, [])
+        cells.append(f'M{26+col*11} {399+row*11}h9v9h-9Z')
     boundary = end
     y = 417 + i * 31
     add(f'<circle cx="513" cy="{y-6}" r="6" fill="{color}"/>')
@@ -154,6 +180,7 @@ for i, (name, amount) in enumerate(rows):
     label(868, y, f'{pct:.1f}%' if pct >= .05 else '<0.1%', 17, 'end')
     if i + 1 < len(rows):
         add(f'<path d="M505 {y+10}H870" stroke="#24282e"/>')
+draw_wave(matrix, .05, .65)
 label(26, 644, 'STARS + REPOS EXCLUDE FORKS', 13, color='#abb3bc')
 label(870, 644, f'UPDATED  {updated} UTC', 13, 'end', '#abb3bc')
 add('</g></svg>')
