@@ -1,7 +1,7 @@
 <p align="center">
   <img src="./nanobots-mech.svg" alt="SOMMALUCE — monochrome mechanical swarm" width="100%" />
 </p>
-<p align="center"><samp>WAN ABDULLAH &nbsp; // &nbsp; BACKEND DEVELOPMENT &nbsp; + &nbsp; SOFTWARE TESTING</samp></p>
+<p align="center"><samp>WAN ABDULLAH &nbsp; // &nbsp; BACKEND + QA</samp></p>
 
 ### <samp>01 // CORE DIRECTIVES</samp>
 
