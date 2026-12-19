@@ -301,7 +301,18 @@ LIGHT = {
 
 def variants(name, art):
     light = re.sub(r'#[a-fA-F0-9]{3,6}\b', lambda m: LIGHT.get(m[0].lower(), m[0]), art)
-    for theme, content in [('dark', art), ('light', light)]:
+    # Embedded SVG media queries inherit the page's actual color scheme,
+    # even when the GitHub theme differs from the operating system.
+    root_tag, body = art.split('>', 1)
+    day = light.split('>', 1)[1].rsplit('</svg>', 1)[0]
+    day = re.sub(r'\s*<(title|desc)\b[^>]*>.*?</\1>', '', day, flags=re.S)
+    for ident in re.findall(r' id="([^"]+)"', day):
+        day = day.replace(f'id="{ident}"', f'id="day-{ident}"')
+        day = day.replace(f'#{ident}"', f'#day-{ident}"').replace(f'#{ident})', f'#day-{ident})')
+    css = '<style>.day{display:none}@media(prefers-color-scheme:light){.night{display:none}.day{display:inline}}</style>'
+    auto = (root_tag + '>' + css + '<g class="night">' + body.rsplit('</svg>', 1)[0]
+            + '</g><g class="day">' + day + '</g></svg>')
+    for theme, content in [('dark', art), ('light', light), ('auto', auto)]:
         ElementTree.fromstring(content)
         (folder / f'{name}-{theme}.svg').write_text(content, encoding='utf-8')
 
